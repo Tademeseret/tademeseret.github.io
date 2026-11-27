@@ -1,70 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
- 
-  <!-- Header Section -->
-  <header>
-  <a href="index.html" class="logo">
-    <img src="pic/l.png" alt="Tadesse Logo" />
-    <h1>Tade</h1>
-  </a>
-  
-    <!-- Mobile Menu Button -->
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
 
-    <!-- Navigation Menu -->
-  <nav>
-    <ul id="nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="project.html" class="active">Projects</a></li>
-    </ul>
-  </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Tadesse Meseret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="projects">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img id="brand-logo" src="pic/l.png" alt="Tadesse Logo" />
+        <h1 id="brand-name">Tade</h1>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="project.html" class="active">Projects</a></li>
+          <li><a href="certificates.html">Certificates</a></li>
+          <li><a href="admin.html" class="nav-admin"><i class="fas fa-sliders"></i> Admin</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- Script for Toggle Menu -->
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const navList = document.getElementById('nav-list');
-    menuToggle.addEventListener('click', () => {
-      navList.classList.toggle('active');
-    });
-  </script>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <h2>My Projects</h2>
-
-    <div class="project1">
-      <h3 >Vital Registration System</h3>
-      <p>A web-based system designed for managing birth,
-         marriage,divorce and death registrations in Gondar Kebele 18.</p>
-      
-      </div>
-      <div class="project2">
-        <h3> Hotel Management System </h3>
-        <p> The Hotel Management System (HMS) is a database-driven
-         web application designed to simplify and automate hotel 
-        operations. It manages essential functions such as guest 
-        registration, room booking, payments, staff information, 
-        and facility services in an organized and efficient way.</p>
+  <main>
+    <div class="section-header fade-in">
+      <span class="section-badge"><i class="fas fa-code"></i> Portfolio Work</span>
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-subtitle">Web applications and systems I have designed and built.</p>
     </div>
-  </section>
 
-   <!-- Footer -->
-  <section id="footer">
-    <p>&copy; 2025 Tadesse Meseret. All rights reserved.</p>
-    </section>
+    <div class="filter-bar" id="projects-filter"></div>
+    <div class="cards-grid" id="projects-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footer-text">&copy; 2026 Tadesse Meseret. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="certificates.html">Certificates</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/public-pages.js"></script>
 </body>
-</html>
 
+</html>

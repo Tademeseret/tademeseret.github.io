@@ -1,100 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tadesse Meseret</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Tadesse Meseret — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img id="brand-logo" src="pic/l.png" alt="Tadesse Logo" />
+        <h1 id="brand-name">Tade</h1>
+      </a>
 
-<body>
-  <script>
-window.addEventListener("load", () => {
-  document.querySelectorAll(".zoom-text").forEach(el => {
-    el.classList.add("zoom-in");
-  });
-});
-</script>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
 
-
-  <!-- Header Section -->
-  <header>
-    <div class="logo">
-      <img src="pic/l.png" alt="Tadesse Logo" />
-      <h1>Tade</h1>
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="certificates.html">Certificates</a></li>
+          <li><a href="admin.html" class="nav-admin"><i class="fas fa-sliders"></i> Admin</a></li>
+        </ul>
+      </nav>
     </div>
-
-    <!-- Mobile Menu Button -->
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-
-    <!-- Navigation Menu -->
-    <nav>
-      <ul id="nav-list">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="project.html">Projects</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <!-- Script for Toggle Menu -->
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const navList = document.getElementById('nav-list');
-    menuToggle.addEventListener('click', () => {
-      navList.classList.toggle('active');
-    });
-  </script>
+  <main>
+    <section class="hero fade-in">
+      <div class="hero-content">
+        <span class="hero-greeting"><i class="fas fa-circle-check"></i> Open to Opportunities</span>
+        <h2>Hi, I'm <span class="highlight" id="hero-name">Tadesse Meseret</span></h2>
+        <h3 id="hero-role">Frontend Developer</h3>
+        <p class="hero-tagline" id="hero-tagline">
+          Information Systems student at the University of Gondar building clean, user-friendly, and functional web applications.
+        </p>
 
-  <!-- Home Section -->
-  <section id="home">
-    <img src="pic/p.png" alt="Tade photo" class="profile" />
-       <div class="bio">
-         <h2 class="zoom-text">Hi, I'm Tadesse Meseret</h2>
-         <h3 class="zoom-text"> Frontend Developer</h3>
-      
-       </div>
-    
-  </section>
-  
+        <div class="hero-actions">
+          <a href="project.html" class="btn btn-primary">
+            <i class="fas fa-folder-open"></i> View Projects
+          </a>
+          <a href="about.html#contact" class="btn btn-secondary">
+            <i class="fas fa-envelope"></i> Contact Me
+          </a>
+        </div>
 
-  <div class="contact-icons">
-      <a
-        href="https://www.instagram.com/ta_de_8"
-        class="icon instagram"
-        target="_blank"
-      >
-        <i class="fab fa-instagram"></i>
-      </a>
+        <div class="contact-icons" id="home-social-links"></div>
+      </div>
 
-      <a
-        href="https://github.com/Tademeseret"
-        class="icon github"
-        target="_blank"
-        
-      >
-        <i class="fab fa-github"></i>
-      </a>
-
-      <a
-        href="https://t.me/Bekalu86"
-        class="icon telegram"
-        target="_blank"
-      >
-        <i class="fab fa-telegram"></i>
-      </a>
-    </div>
-
-  <!-- Footer -->
-  <section id="footer">
-    <p>&copy; 2025 Tadesse Meseret. All rights reserved.</p>
+      <div class="hero-image-wrap">
+        <img id="hero-photo" src="pic/p.png" alt="Tadesse Meseret" class="profile" />
+      </div>
     </section>
-  
+
+    <section class="stats-grid fade-in">
+      <div class="card stat-card">
+        <div class="stat-value" id="stat-projects">2</div>
+        <div class="stat-label">Completed Projects</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value" id="stat-certs">1</div>
+        <div class="stat-label">Certificates Earned</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value" id="stat-skills">6</div>
+        <div class="stat-label">Core Technologies</div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2>Featured Projects</h2>
+        <a href="project.html" class="btn btn-secondary btn-sm">
+          All Projects <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="cards-grid" id="home-featured-projects"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footer-text">&copy; 2026 Tadesse Meseret. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="project.html">Projects</a>
+        <a href="certificates.html">Certificates</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/public-pages.js"></script>
 </body>
+
 </html>

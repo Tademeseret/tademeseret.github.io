@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="admin">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img id="brand-logo" src="pic/l.png" alt="Tadesse Logo" />
+        <h1 id="brand-name">Tade</h1>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"
+          title="Toggle Light/Dark Mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="certificates.html">Certificates</a></li>
+          <li><a href="admin.html" class="nav-admin active"><i class="fas fa-sliders"></i> Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Screen -->
+    <section id="admin-login-section" class="admin-login-wrap fade-in">
+      <div class="card admin-login-card">
+        <span class="section-badge" style="align-self: flex-start;"><i class="fas fa-shield-halved"></i> Admin
+          Portal</span>
+        <h3>Welcome Back</h3>
+
+        <div id="auth-error" class="auth-error" role="alert">
+          <i class="fas fa-circle-exclamation"></i>
+          <span>Incorrect password. Please try again.</span>
+        </div>
+
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-password-input">Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="admin-password-input" placeholder="Enter admin password"
+                autocomplete="current-password" required />
+              <button type="button" id="toggle-pass-btn" class="toggle-pass-btn" aria-label="Show password"
+                title="Show/Hide Password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-right-to-bracket"></i> Sign In to Dashboard
+            </button>
+          </div>
+        </form>
+
+        <div class="auth-footer-meta">
+          <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="admin-dashboard" style="display: none;" class="fade-in">
+      <div class="admin-topbar">
+        <div>
+          <span class="section-badge"><i class="fas fa-sliders"></i> Control Center</span>
+          <h2 class="section-title" style="margin-bottom: 0.15rem;">Portfolio Manager</h2>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">
+            Manage your personal info, projects, and certificates.
+          </p>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <button type="button" id="btn-export-json" class="btn btn-primary btn-sm">
+            <i class="fas fa-download"></i> Export data.json
+          </button>
+          <a href="index.html" class="btn btn-secondary btn-sm">
+            <i class="fas fa-eye"></i> Preview Site
+          </a>
+          <button type="button" id="btn-logout" class="btn btn-danger btn-sm">
+            <i class="fas fa-lock"></i> Lock
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-notice">
+        <i class="fas fa-circle-info"></i>
+        <div>
+          <strong>Live Preview + Vercel Publishing:</strong> Changes save immediately to your browser so you can preview
+          them right away. To publish updates to everyone on Vercel, click <strong>Export data.json</strong>, replace
+          <code>data.json</code> in your GitHub repository, and push.
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-tab="profile">
+          <i class="fas fa-user-pen"></i> About &amp; Profile
+        </button>
+        <button type="button" class="admin-tab" data-tab="projects">
+          <i class="fas fa-folder-plus"></i> Projects (<span id="count-projects">0</span>)
+        </button>
+        <button type="button" class="admin-tab" data-tab="certificates">
+          <i class="fas fa-award"></i> Certificates (<span id="count-certs">0</span>)
+        </button>
+        <button type="button" class="admin-tab" data-tab="settings">
+          <i class="fas fa-gear"></i> Settings &amp; Sync
+        </button>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="tab-profile" class="tab-panel active">
+        <div class="card">
+          <h3 style="margin-bottom: 1.15rem;">Personal Information &amp; Contact</h3>
+          <form id="profile-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pf-brand">Brand / Logo Text</label>
+                <input type="text" id="pf-brand" required />
+              </div>
+              <div class="form-group">
+                <label for="pf-fullname">Full Name</label>
+                <input type="text" id="pf-fullname" required />
+              </div>
+              <div class="form-group">
+                <label for="pf-role">Professional Title / Role</label>
+                <input type="text" id="pf-role" required />
+              </div>
+              <div class="form-group">
+                <label for="pf-university">University / Organization</label>
+                <input type="text" id="pf-university" />
+              </div>
+              <div class="form-group">
+                <label for="pf-location">Location</label>
+                <input type="text" id="pf-location" />
+              </div>
+              <div class="form-group">
+                <label for="pf-skills">Skills (comma-separated)</label>
+                <input type="text" id="pf-skills" placeholder="HTML5, CSS3, JavaScript, React" />
+              </div>
+              <div class="form-group full">
+                <label for="pf-tagline">Hero Tagline (short intro on Home page)</label>
+                <input type="text" id="pf-tagline" />
+              </div>
+              <div class="form-group full">
+                <label for="pf-about">About Me (full bio on About page)</label>
+                <textarea id="pf-about" rows="4"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="pf-email">Email</label>
+                <input type="email" id="pf-email" />
+              </div>
+              <div class="form-group">
+                <label for="pf-phone">Phone</label>
+                <input type="text" id="pf-phone" />
+              </div>
+              <div class="form-group">
+                <label for="pf-github">GitHub URL</label>
+                <input type="url" id="pf-github" placeholder="https://github.com/username" />
+              </div>
+              <div class="form-group">
+                <label for="pf-telegram">Telegram URL</label>
+                <input type="url" id="pf-telegram" placeholder="https://t.me/username" />
+              </div>
+              <div class="form-group">
+                <label for="pf-instagram">Instagram URL</label>
+                <input type="url" id="pf-instagram" placeholder="https://instagram.com/username" />
+              </div>
+              <div class="form-group">
+                <label for="pf-photo">Profile Photo URL (or upload below)</label>
+                <input type="text" id="pf-photo" placeholder="pic/p.png" />
+              </div>
+              <div class="form-group">
+                <label for="pf-photo-file">Upload Profile Photo</label>
+                <input type="file" id="pf-photo-file" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label for="pf-logo">Logo Image URL</label>
+                <input type="text" id="pf-logo" placeholder="pic/l.png" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-floppy-disk"></i> Save Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Projects Tab -->
+      <div id="tab-projects" class="tab-panel">
+        <div class="admin-split">
+          <div class="card">
+            <h3 id="project-form-title" style="margin-bottom: 1rem;">Add New Project</h3>
+            <form id="project-form">
+              <input type="hidden" id="proj-id" />
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="proj-title">Project Title</label>
+                  <input type="text" id="proj-title" required placeholder="e.g. E-Commerce Platform" />
+                </div>
+                <div class="form-group">
+                  <label for="proj-category">Category</label>
+                  <input type="text" id="proj-category" placeholder="Web Application" />
+                </div>
+                <div class="form-group">
+                  <label for="proj-date">Year / Date</label>
+                  <input type="text" id="proj-date" placeholder="2026" />
+                </div>
+                <div class="form-group full">
+                  <label for="proj-desc">Description</label>
+                  <textarea id="proj-desc" required
+                    placeholder="Describe what the project does and your role..."></textarea>
+                </div>
+                <div class="form-group full">
+                  <label for="proj-tech">Technologies (comma-separated)</label>
+                  <input type="text" id="proj-tech" placeholder="HTML, CSS, JavaScript, Node.js" />
+                </div>
+                <div class="form-group">
+                  <label for="proj-live">Live Demo URL</label>
+                  <input type="url" id="proj-live" placeholder="https://..." />
+                </div>
+                <div class="form-group">
+                  <label for="proj-github">GitHub Repo URL</label>
+                  <input type="url" id="proj-github" placeholder="https://github.com/..." />
+                </div>
+                <div class="form-group full">
+                  <label for="proj-image">Project Image URL (optional)</label>
+                  <input type="text" id="proj-image" placeholder="https://... or upload below" />
+                </div>
+                <div class="form-group full">
+                  <label for="proj-image-file">Upload Project Screenshot</label>
+                  <input type="file" id="proj-image-file" accept="image/*" />
+                </div>
+                <div class="form-group full" style="flex-direction: row; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="proj-featured" style="width: auto;" checked />
+                  <label for="proj-featured" style="margin: 0; cursor: pointer;">Feature on Home Page</label>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="proj-submit-btn">
+                  <i class="fas fa-plus"></i> Add Project
+                </button>
+                <button type="button" class="btn btn-secondary" id="proj-cancel-btn" style="display: none;">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;">Existing Projects</h3>
+            <div class="admin-list" id="admin-projects-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificates Tab -->
+      <div id="tab-certificates" class="tab-panel">
+        <div class="admin-split">
+          <div class="card">
+            <h3 id="cert-form-title" style="margin-bottom: 1rem;">Add New Certificate</h3>
+            <form id="cert-form">
+              <input type="hidden" id="cert-id" />
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="cert-title">Certificate Title</label>
+                  <input type="text" id="cert-title" required placeholder="e.g. Responsive Web Design" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-issuer">Issuing Organization</label>
+                  <input type="text" id="cert-issuer" required placeholder="e.g. freeCodeCamp / Coursera" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-date">Issue Date / Year</label>
+                  <input type="text" id="cert-date" placeholder="e.g. Nov 2026" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-cred-id">Credential ID (optional)</label>
+                  <input type="text" id="cert-cred-id" placeholder="e.g. CERT-12345" />
+                </div>
+                <div class="form-group">
+                  <label for="cert-cred-url">Verification URL (optional)</label>
+                  <input type="url" id="cert-cred-url" placeholder="https://..." />
+                </div>
+                <div class="form-group full">
+                  <label for="cert-desc">Description</label>
+                  <textarea id="cert-desc" placeholder="Skills or topics covered..."></textarea>
+                </div>
+                <div class="form-group full">
+                  <label for="cert-image">Certificate Image URL (optional)</label>
+                  <input type="text" id="cert-image" placeholder="https://... or upload below" />
+                </div>
+                <div class="form-group full">
+                  <label for="cert-image-file">Upload Certificate Image</label>
+                  <input type="file" id="cert-image-file" accept="image/*" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="cert-submit-btn">
+                  <i class="fas fa-plus"></i> Add Certificate
+                </button>
+                <button type="button" class="btn btn-secondary" id="cert-cancel-btn" style="display: none;">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;">Existing Certificates</h3>
+            <div class="admin-list" id="admin-certs-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="tab-settings" class="tab-panel">
+        <div class="admin-split">
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;">Change Admin Password</h3>
+            <form id="password-form">
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label for="new-admin-pass">New Password</label>
+                <input type="password" id="new-admin-pass" minlength="4" required placeholder="At least 4 characters" />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-key"></i> Update Password
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 0.75rem;">Backup, Import &amp; Reset</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.15rem;">
+              Export <code>data.json</code> to save a backup or commit it to GitHub for Vercel deployment. You can also
+              import an existing <code>data.json</code> file.
+            </p>
+            <div class="form-actions" style="margin-top: 0;">
+              <button type="button" id="btn-export-json-2" class="btn btn-primary">
+                <i class="fas fa-download"></i> Download data.json
+              </button>
+              <label class="btn btn-secondary" style="cursor: pointer;">
+                <i class="fas fa-upload"></i> Import data.json
+                <input type="file" id="import-json-file" accept="application/json" style="display: none;" />
+              </label>
+              <button type="button" id="btn-reset-data" class="btn btn-danger">
+                <i class="fas fa-rotate-left"></i> Reset to Published Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footer-text">&copy; 2026 Tadesse Meseret. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="project.html">Projects</a>
+        <a href="certificates.html">Certificates</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

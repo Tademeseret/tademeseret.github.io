@@ -1,93 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About</title>
+  <title>About — Tadesse Meseret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
 </head>
 
-<body>
-  <!-- Header Section -->
-  <header>
-  <a href="index.html" class="logo">
-    <img src="pic/l.png" alt="Tadesse Logo" />
-    <h1>Tade</h1>
-  </a>
-    <!-- Mobile Menu Button -->
-    <div class="menu-toggle" id="menu-toggle">
+<body data-page="about">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img id="brand-logo" src="pic/l.png" alt="Tadesse Logo" />
+        <h1 id="brand-name">Tade</h1>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span>
-           <span></span>
-             <span></span>
-      
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <nav>
+        <ul id="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="certificates.html">Certificates</a></li>
+          <li><a href="admin.html" class="nav-admin"><i class="fas fa-sliders"></i> Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header fade-in">
+      <span class="section-badge"><i class="fas fa-user"></i> Profile</span>
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Background, technical skills, and how to get in touch.</p>
     </div>
 
-    <!-- Navigation Menu -->
-  <nav>
-    <ul id="nav-list">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html" class="active">About</a></li>
-      <li><a href="project.html">Projects</a></li>
-    </ul>
-  </nav>
-  </header>
-  
-  <!-- Script for Toggle Menu -->
-  <script>
-    const menuToggle = document.getElementById("menu-toggle");
-    const navList = document.getElementById("nav-list");
-    menuToggle.addEventListener("click", () => {
-      navList.classList.toggle("active");
-    });
-  </script>
+    <div class="about-grid fade-in">
+      <section class="card" id="about">
+        <div class="meta-list">
+          <span class="meta-pill"><i class="fas fa-graduation-cap"></i> <span id="about-university">University of Gondar</span></span>
+          <span class="meta-pill"><i class="fas fa-location-dot"></i> <span id="about-location">Gondar, Ethiopia</span></span>
+        </div>
 
-  <!-- About Section -->
-   <div class="border">
-  <h2 class="heading">About Me</h2>
-  
-  <section id="about">
-    <p>
-      I’m Tadesse Meseret, an Information Systems student at the  University of Gondar
-      with a strong passion for web development. I enjoy creating simple,
-      user-friendly, and functional websites that solve real-world problems.
-    </p>
-  </section>
+        <p class="about-bio" id="about-bio"></p>
 
-  <!-- Contact Section -->
- <section id="contact">
-  <h2>Contacts</h2>
+        <h3 class="skills-title">Skills &amp; Technologies</h3>
+        <div class="skills-list" id="about-skills"></div>
+      </section>
 
-  <div class="contact-icons">
-    <a href="https://www.instagram.com/ta_de_8" class="icon instagram" target="_blank">
-      <i class="fab fa-instagram"></i>
-    </a>
+      <section class="card contact-card" id="contact">
+        <h3>Get in Touch</h3>
+        <div class="contact-list">
+          <div class="contact-row">
+            <i class="fas fa-phone"></i>
+            <a id="contact-phone" href="tel:+251934334523">+251 934 334 523</a>
+          </div>
+          <div class="contact-row">
+            <i class="fas fa-envelope"></i>
+            <a id="contact-email" href="mailto:tademeseret821@gmail.com">tademeseret821@gmail.com</a>
+          </div>
+        </div>
 
-    <a href="https://github.com/Tademeseret" class="icon github" target="_blank">
-      <i class="fab fa-github"></i>
-    </a>
+        <h4 class="skills-title">Social Profiles</h4>
+        <div class="contact-icons" id="about-social-links"></div>
+      </section>
+    </div>
+  </main>
 
-    <a href="https://t.me/Bekalu86" class="icon telegram" target="_blank">
-      <i class="fab fa-telegram"></i>
-    </a>
-    
-  </div>
-  
-  <p class="phone">
-    📞 <a href="tel:+251934334523">+251 934 334 523</a>
-  </p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footer-text">&copy; 2026 Tadesse Meseret. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="project.html">Projects</a>
+        <a href="certificates.html">Certificates</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
 
-  <p class="contact-item">
-    📧 <a href="mailto:tademeseret821@gmail.com">tademeseret821@gmail.com</a>
-  </p>
-
-</section>
-
-  <!-- Footer -->
-  <section id="footer">
-    <p>&copy; 2025 Tadesse Meseret. All rights reserved.</p>
-    </section>
-  
-
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/public-pages.js"></script>
 </body>
+
 </html>
