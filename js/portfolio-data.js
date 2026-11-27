@@ -6,7 +6,7 @@
 
 const STORAGE_KEY = "portfolio_data_v1";
 const ADMIN_PASS_KEY = "portfolio_admin_pass_v1";
-const THEME_KEY = "portfolio_theme_v1";
+const THEME_KEY = "portfolio_theme_v2";
 const DEFAULT_ADMIN_PASS = "tade2025";
 
 function applyTheme(theme) {
