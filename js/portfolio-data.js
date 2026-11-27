@@ -10,7 +10,7 @@ const THEME_KEY = "portfolio_theme_v1";
 const DEFAULT_ADMIN_PASS = "tade2025";
 
 function applyTheme(theme) {
-  const resolved = theme === "light" ? "light" : "dark";
+  const resolved = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", resolved);
   const toggleBtn = document.getElementById("theme-toggle");
   if (toggleBtn) {
@@ -28,14 +28,14 @@ function applyTheme(theme) {
 }
 
 function initThemeToggle() {
-  const saved = localStorage.getItem(THEME_KEY) || "dark";
+  const saved = localStorage.getItem(THEME_KEY) || "light";
   applyTheme(saved);
 
   const toggleBtn = document.getElementById("theme-toggle");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       const current =
-        document.documentElement.getAttribute("data-theme") || "dark";
+        document.documentElement.getAttribute("data-theme") || "light";
       const next = current === "dark" ? "light" : "dark";
       localStorage.setItem(THEME_KEY, next);
       applyTheme(next);
@@ -44,7 +44,7 @@ function initThemeToggle() {
 }
 
 // Apply saved theme immediately to minimize flash
-applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
 const DEFAULT_PORTFOLIO_DATA = {
   profile: {
